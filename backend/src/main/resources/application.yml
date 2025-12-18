@@ -1,0 +1,53 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: ozon-seller-plugin
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/ozon_seller_plugin?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  
+  security:
+    cors:
+      allowed-origins: "http://localhost:3000"
+      allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+      allowed-headers: "*"
+      allow-credentials: true
+
+ozon:
+  api:
+    base-url: ${OZON_API_BASE_URL:https://api-seller.ozon.ru}
+    client-id: ${OZON_CLIENT_ID:your-client-id}
+    api-key: ${OZON_API_KEY:your-api-key}
+    connect-timeout: ${OZON_CONNECT_TIMEOUT:10000}
+    read-timeout: ${OZON_READ_TIMEOUT:30000}
+    write-timeout: ${OZON_WRITE_TIMEOUT:30000}
+    max-retries: ${OZON_MAX_RETRIES:3}
+    retry-delay: ${OZON_RETRY_DELAY:1000}
+    rate-limit-per-second: ${OZON_RATE_LIMIT:10}
+    max-memory-size: ${OZON_MAX_MEMORY_SIZE:16777216}
+
+logging:
+  level:
+    com.ozon.sellerplugin: DEBUG
+    org.springframework.security: DEBUG

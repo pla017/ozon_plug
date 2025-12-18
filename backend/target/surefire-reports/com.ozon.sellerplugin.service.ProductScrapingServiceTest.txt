@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.ozon.sellerplugin.service.ProductScrapingServiceTest
+-------------------------------------------------------------------------------
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 30.846 s - in com.ozon.sellerplugin.service.ProductScrapingServiceTest
